@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="register">
+<div class="landing auth-shell">
+    <section class="hero-card auth-hero">
+        <p class="eyebrow">Registration</p>
+        <h1>Create your portal account</h1>
+        <p class="muted">Register a tenant-scoped portal account for demo access to the PKI and KMS website. New registrations start as basic users and can sign in immediately.</p>
+        <div class="pill-row">
+            <span class="role-pill">Basic Access</span>
+            <span class="role-pill">Tenant Scoped</span>
+            <span class="role-pill">Immediate Login</span>
+        </div>
+        <div class="button-row auth-switch">
+            <span class="muted compact">Already have an account?</span>
+            <a class="primary" href="/login/">Go to login</a>
+        </div>
+        <div class="two-up">
+            <article class="mini-card">
+                <p class="eyebrow">Tenant Input</p>
+                <h3>Use tenant ID or name</h3>
+                <p class="muted compact">Registration accepts either the tenant ID or the tenant name. For the seeded demo tenant, `OEM-A` works.</p>
+            </article>
+            <article class="mini-card">
+                <p class="eyebrow">Password Policy</p>
+                <h3>Strong password required</h3>
+                <p class="muted compact">Passwords must be at least 12 characters and include uppercase, lowercase, numeric, and special characters.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="dashboard-grid auth-grid">
+        <article class="form-card">
+            <div class="card-header">
+                <div>
+                    <p class="eyebrow">Create Account</p>
+                    <h3>Registration details</h3>
+                </div>
+                <span class="tag">Signup</span>
+            </div>
+            <form id="register-form" class="form-grid">
+                <label>Display Name
+                    <input name="displayName" placeholder="Your full name" required>
+                </label>
+                <label>Email
+                    <input name="email" type="email" placeholder="name@company.com" required>
+                </label>
+                <label>Tenant
+                    <input name="tenant" placeholder="Tenant ID or tenant name" value="OEM-A" required>
+                </label>
+                <label>Password
+                    <input name="password" type="password" placeholder="Create password" required minlength="12">
+                </label>
+                <label>Confirm Password
+                    <input name="confirmPassword" type="password" placeholder="Repeat password" required minlength="12">
+                </label>
+                <div class="button-row">
+                    <button class="primary" id="register-submit" type="submit">Create Account</button>
+                    <a class="secondary" href="/login/">Already registered?</a>
+                </div>
+            </form>
+            <div id="register-message" class="empty" hidden></div>
+            <pre id="register-output" class="code-block"></pre>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">What happens next</p>
+                    <h3>Registration outcome</h3>
+                </div>
+                <span class="tag">Flow</span>
+            </div>
+            <div class="key-value">
+                <div><strong>Account Type</strong><span>New accounts are created as basic portal users</span></div>
+                <div><strong>Status</strong><span>Accounts are active immediately for this demo flow</span></div>
+                <div><strong>Sign-in</strong><span>Return to the login page after successful registration</span></div>
+                <div><strong>Privileged Roles</strong><span>Admin and security roles remain managed from the admin module</span></div>
+            </div>
+            <p class="muted compact">This page is only for account creation. The rest of the portal remains hidden until login.</p>
+        </article>
+    </section>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/register/register.js"></script>
+</body>
+</html>

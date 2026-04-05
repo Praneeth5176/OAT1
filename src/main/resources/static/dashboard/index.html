@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="dashboard" data-protected="true">
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="page-main">
+        <header id="topbar" class="topbar"></header>
+        <section class="page-hero">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Overview</p>
+                    <h1>PKI and KMS system dashboard</h1>
+                    <p>Use one view to track platform totals, recent activity, pending approvals, certificate lifecycle volume, key and policy coverage, and report readiness across the portal.</p>
+                </div>
+                <button class="secondary" id="refresh-dashboard">Refresh</button>
+            </div>
+        </section>
+
+        <section class="stats-grid" id="summary-cards"></section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Platform</p>
+                        <h3>System Snapshot</h3>
+                    </div>
+                    <span class="tag">Summary</span>
+                </div>
+                <div id="system-snapshot"></div>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Activity</p>
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <span class="tag">Audit</span>
+                </div>
+                <div id="recent-activity" class="stack-list"></div>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Approvals</p>
+                        <h3>Approval Queue</h3>
+                    </div>
+                    <span class="tag">Workflow</span>
+                </div>
+                <div id="approval-summary" class="stack-list"></div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Certificates</p>
+                        <h3>Lifecycle Summary</h3>
+                    </div>
+                    <span class="tag">CLM</span>
+                </div>
+                <div id="certificate-summary" class="stack-list"></div>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Keys</p>
+                        <h3>KMS Summary</h3>
+                    </div>
+                    <span class="tag">KMS</span>
+                </div>
+                <div id="kms-summary" class="stack-list"></div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Coverage</p>
+                        <h3>Workload Mix</h3>
+                    </div>
+                    <span class="tag">Modules</span>
+                </div>
+                <div id="workload-summary" class="stack-list"></div>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Reports</p>
+                        <h3>Reporting Status</h3>
+                    </div>
+                    <span class="tag">Exports</span>
+                </div>
+                <div id="report-summary" class="stack-list"></div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Navigation</p>
+                        <h3>Primary Routes</h3>
+                    </div>
+                    <span class="tag">Portal</span>
+                </div>
+                <div id="quick-links" class="card-grid"></div>
+            </article>
+        </section>
+    </div>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/stage1-dashboard.js"></script>
+</body>
+</html>

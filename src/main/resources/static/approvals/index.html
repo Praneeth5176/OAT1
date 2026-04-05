@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approvals | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="approvals" data-protected="true">
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="page-main">
+        <header id="topbar" class="topbar"></header>
+        <section class="page-hero">
+            <p class="eyebrow">Stage 6</p>
+            <h1>Dual-control approvals center</h1>
+            <p>Review pending workflows across CA, CLM, and KMS, inspect approval progress and SLA state, approve or reject actions with comments, and trace each decision back to the related resource.</p>
+        </section>
+
+        <section class="stats-grid" id="approval-summary"></section>
+
+        <section class="split-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Detail</p>
+                        <h3>Selected Workflow</h3>
+                    </div>
+                    <span class="tag">Inbox</span>
+                </div>
+                <div id="workflow-detail"></div>
+                <div class="toolbar" id="workflow-links"></div>
+                <article class="mini-card">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Progress</p>
+                            <h3>Approval State</h3>
+                        </div>
+                    </div>
+                    <div id="workflow-progress"></div>
+                </article>
+            </article>
+
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Decision</p>
+                        <h3>Approve / Reject</h3>
+                    </div>
+                    <span class="tag">Audit</span>
+                </div>
+                <form id="approve-form" class="form-grid">
+                    <label>Workflow ID<input name="workflowId" placeholder="wf_..." required></label>
+                    <label>Approver<input name="approver" value="security.officer" required></label>
+                    <label>Role
+                        <select name="role">
+                            <option value="SECURITY_OFFICER">SECURITY_OFFICER</option>
+                            <option value="PKI_ADMIN">PKI_ADMIN</option>
+                        </select>
+                    </label>
+                    <label>Comment<textarea name="comment" rows="3">Approval from inbox console</textarea></label>
+                    <button class="primary" type="submit">Approve Workflow</button>
+                </form>
+                <form id="reject-form" class="form-grid">
+                    <label>Workflow ID<input name="workflowId" placeholder="wf_..." required></label>
+                    <label>Approver<input name="approver" value="security.officer" required></label>
+                    <label>Role
+                        <select name="role">
+                            <option value="SECURITY_OFFICER">SECURITY_OFFICER</option>
+                            <option value="PKI_ADMIN">PKI_ADMIN</option>
+                        </select>
+                    </label>
+                    <label>Reason<input name="reason" value="Insufficient evidence" required></label>
+                    <label>Comment<textarea name="comment" rows="3">Rejecting until supporting validation is attached</textarea></label>
+                    <button class="danger" type="submit">Reject Workflow</button>
+                </form>
+                <pre id="decision-output" class="code-block"></pre>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel panel-span-full">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Approvals</p>
+                        <h3>Recorded Approvals</h3>
+                    </div>
+                    <span class="tag">Actors</span>
+                </div>
+                <div id="approval-actors-table"></div>
+            </article>
+
+            <article class="panel panel-span-full">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">History</p>
+                        <h3>Resource Audit Trail</h3>
+                    </div>
+                    <span class="tag">Hash Chain</span>
+                </div>
+                <div class="table-scroll-shell">
+                    <div id="approval-history-table"></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Inbox</p>
+                    <h2>Workflow Queue</h2>
+                </div>
+                <div class="filters">
+                    <select id="status-filter">
+                        <option value="">All Statuses</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="APPROVED">APPROVED</option>
+                        <option value="REJECTED">REJECTED</option>
+                    </select>
+                    <select id="resource-filter">
+                        <option value="">All Resources</option>
+                        <option value="CA">CA</option>
+                        <option value="CERTIFICATE">CERTIFICATE</option>
+                        <option value="KMS_KEY">KMS_KEY</option>
+                        <option value="KMS_POLICY">KMS_POLICY</option>
+                    </select>
+                    <input id="workflow-filter" placeholder="Filter by workflow, resource, operation">
+                    <button class="secondary" id="refresh-workflows">Refresh</button>
+                </div>
+            </div>
+            <article class="panel">
+                <div class="table-scroll-shell">
+                    <div id="workflow-table"></div>
+                </div>
+            </article>
+        </section>
+    </div>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/approvals/approvals.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMS | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="kms" data-protected="true">
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="page-main">
+        <header id="topbar" class="topbar"></header>
+        <section class="page-hero">
+            <p class="eyebrow">Stage 5</p>
+            <h1>Key management, crypto operations, and approval-controlled actions</h1>
+            <p>Manage simulated KMS policies and keys, bind policies, execute sign or encryption flows, review pending approvals, and inspect audit history from a single operator console.</p>
+        </section>
+
+        <section class="stats-grid" id="kms-summary"></section>
+
+        <section class="dashboard-grid">
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Create</p>
+                        <h3>Generate Key</h3>
+                    </div>
+                    <span class="tag">Lifecycle</span>
+                </div>
+                <form id="key-form" class="form-grid">
+                    <label>Tenant<input name="tenant" value="OEM-A" required></label>
+                    <label>Alias<input name="alias" value="ota-signing-prod" required></label>
+                    <label>Algorithm
+                        <select name="algorithm">
+                            <option value="ECDSA_P256">ECDSA_P256</option>
+                            <option value="RSA_3072">RSA_3072</option>
+                            <option value="AES_256">AES_256</option>
+                        </select>
+                    </label>
+                    <label>Purpose
+                        <select name="purpose">
+                            <option value="SIGN">SIGN</option>
+                            <option value="VERIFY">VERIFY</option>
+                            <option value="ENCRYPT">ENCRYPT</option>
+                            <option value="WRAP">WRAP</option>
+                        </select>
+                    </label>
+                    <label>Owner App<input name="ownerApp" value="ota-release" required></label>
+                    <label>Environment
+                        <select name="environment">
+                            <option value="PROD">PROD</option>
+                            <option value="STAGE">STAGE</option>
+                            <option value="DEV">DEV</option>
+                        </select>
+                    </label>
+                    <label>Region<input name="region" value="ap-south-1" required></label>
+                    <label>Policy ID<input name="policyId" placeholder="pol_..."></label>
+                    <label>Exportable
+                        <select name="exportable">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </label>
+                    <label>Tags JSON
+                        <textarea name="tags" rows="4">{"fleet":"global","tier":"critical"}</textarea>
+                    </label>
+                    <button class="primary" type="submit">Generate Key</button>
+                </form>
+                <pre id="key-output" class="code-block"></pre>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Selected Key</p>
+                        <h3>Inventory Detail</h3>
+                    </div>
+                    <span class="tag">Traceability</span>
+                </div>
+                <div id="key-detail"></div>
+                <div id="key-tags" class="pill-row"></div>
+                <article class="mini-card">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Signals</p>
+                            <h3>Risk & Usage</h3>
+                        </div>
+                    </div>
+                    <div id="key-signals"></div>
+                </article>
+            </article>
+        </section>
+
+        <section class="split-grid">
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Policies</p>
+                        <h3>Create / Activate Policy</h3>
+                    </div>
+                    <span class="tag">Access</span>
+                </div>
+                <form id="policy-form" class="form-grid">
+                    <label>Tenant<input name="tenant" value="OEM-A" required></label>
+                    <label>Version Note<input name="versionNote" value="Fleet signing policy refresh" required></label>
+                    <label>Environment
+                        <select name="environment">
+                            <option value="PROD">PROD</option>
+                            <option value="STAGE">STAGE</option>
+                            <option value="DEV">DEV</option>
+                        </select>
+                    </label>
+                    <label>Owner App<input name="ownerApp" value="ota-release" required></label>
+                    <label>Allowed Roles CSV<input name="allowedRoles" value="SECURITY_OFFICER,PKI_ADMIN" required></label>
+                    <label>Rate Limits JSON
+                        <textarea name="rateLimits" rows="3">{"supplierDefaultRps":30,"burst":90}</textarea>
+                    </label>
+                    <label>Rules JSON
+                        <textarea name="rules" rows="5">[{"operation":"SIGN","scope":"release-artifacts"},{"operation":"VERIFY","scope":"fleet-validation"}]</textarea>
+                    </label>
+                    <button class="primary" type="submit">Save Policy</button>
+                </form>
+                <form id="policy-activate-form" class="form-grid two">
+                    <label>Policy ID<input name="policyId" placeholder="pol_..." required></label>
+                    <label>Approver<input name="approver" value="sec.ops" required></label>
+                    <button class="secondary" type="submit">Activate Policy</button>
+                </form>
+                <pre id="policy-output" class="code-block"></pre>
+            </article>
+
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Actions</p>
+                        <h3>Policy Binding & Key Lifecycle</h3>
+                    </div>
+                    <span class="tag">Dual Control</span>
+                </div>
+                <form id="binding-form" class="form-grid two">
+                    <label>Key ID<input name="keyId" placeholder="key_..." required></label>
+                    <label>Policy ID<input name="policyId" placeholder="pol_..." required></label>
+                    <label>Requested By<input name="requestedBy" value="pki.admin" required></label>
+                    <button class="secondary" type="submit">Bind Policy</button>
+                </form>
+                <form id="lifecycle-form" class="form-grid">
+                    <label>Key ID<input name="keyId" placeholder="key_..." required></label>
+                    <label>Action
+                        <select name="action">
+                            <option value="rotate">Rotate</option>
+                            <option value="disable">Disable</option>
+                            <option value="enable">Enable</option>
+                            <option value="schedule-delete">Schedule Delete</option>
+                        </select>
+                    </label>
+                    <label>Requested By<input name="requestedBy" value="security.officer" required></label>
+                    <label>Reason<input name="reason" value="routineRotation" required></label>
+                    <label>Comment<textarea name="comment" rows="3">Change requested from KMS console</textarea></label>
+                    <button class="primary" type="submit">Submit KMS Action</button>
+                </form>
+                <pre id="lifecycle-output" class="code-block"></pre>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Crypto</p>
+                        <h3>Operations Console</h3>
+                    </div>
+                    <span class="tag">Sandbox</span>
+                </div>
+                <form id="crypto-form" class="form-grid">
+                    <label>Key ID<input name="keyId" placeholder="key_..." required></label>
+                    <label>Operation
+                        <select name="operation">
+                            <option value="SIGN">SIGN</option>
+                            <option value="VERIFY">VERIFY</option>
+                            <option value="ENCRYPT">ENCRYPT</option>
+                            <option value="DECRYPT">DECRYPT</option>
+                            <option value="WRAP">WRAP</option>
+                            <option value="UNWRAP">UNWRAP</option>
+                        </select>
+                    </label>
+                    <label>Requester<input name="requester" value="build.pipeline"></label>
+                    <label>Client App<input name="clientApp" value="ota-release"></label>
+                    <label>Payload
+                        <textarea name="payload" rows="4">firmware-manifest-v1</textarea>
+                    </label>
+                    <label>Context JSON
+                        <textarea name="context" rows="3">{"releaseTrain":"2026.04","region":"global"}</textarea>
+                    </label>
+                    <button class="primary" type="submit">Run Operation</button>
+                </form>
+                <pre id="crypto-output" class="code-block"></pre>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Alerts</p>
+                        <h3>Risk Indicators</h3>
+                    </div>
+                    <button class="secondary" id="refresh-alerts">Refresh</button>
+                </div>
+                <div id="alerts-list" class="stack-list"></div>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Inventory</p>
+                    <h2>Keys</h2>
+                </div>
+                <div class="filters">
+                    <input id="key-filter" placeholder="Filter by alias, id, owner, purpose, status">
+                    <button class="secondary" id="refresh-keys">Refresh</button>
+                </div>
+            </div>
+            <article class="panel">
+                <div id="key-table"></div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Policies</p>
+                        <h3>Policy Catalog</h3>
+                    </div>
+                    <button class="secondary" id="refresh-policies">Refresh</button>
+                </div>
+                <div id="policy-table"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Approvals</p>
+                        <h3>Pending Workflows</h3>
+                    </div>
+                    <button class="secondary" id="refresh-workflows">Refresh</button>
+                </div>
+                <div id="workflow-table"></div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Operations</p>
+                        <h3>Crypto History</h3>
+                    </div>
+                    <button class="secondary" id="refresh-operations">Refresh</button>
+                </div>
+                <div id="operation-table"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Audit</p>
+                        <h3>Selected Key History</h3>
+                    </div>
+                    <span class="tag">Hash Chain</span>
+                </div>
+                <div id="history-table"></div>
+            </article>
+        </section>
+    </div>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/kms/kms.js"></script>
+</body>
+</html>

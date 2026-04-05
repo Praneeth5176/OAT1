@@ -1,0 +1,7 @@
+Username: postgres
+
+Password: 123456
+
+Host: localhost
+
+Port: 5432 (this is the default unless you changed it)

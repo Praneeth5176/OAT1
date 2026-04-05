@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="admin" data-protected="true">
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="page-main">
+        <header id="topbar" class="topbar"></header>
+        <section class="page-hero">
+            <p class="eyebrow">Stage 2</p>
+            <h1>Admin management</h1>
+            <p>User onboarding, role assignment, tenant assignment, enable/disable controls, audit filtering, and admin-only summary views are handled here. This page is intended for administrative roles only.</p>
+        </section>
+
+        <section id="admin-access-denied" class="panel hide">
+            <div class="panel-header">
+                <h3>Access Restricted</h3>
+                <span class="tag">Role Guard</span>
+            </div>
+            <div class="key-value">
+                <div><strong>Required Roles</strong><span>PKI_ADMIN or SECURITY_OFFICER</span></div>
+                <div><strong>Current Session</strong><span>This page hides admin actions if the browser session does not carry the required role.</span></div>
+            </div>
+        </section>
+
+        <div id="admin-content" class="section">
+            <section class="stats-grid" id="admin-summary"></section>
+
+            <section class="dashboard-grid">
+                <article class="form-card">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">Users</p>
+                            <h3>Create User</h3>
+                        </div>
+                        <span class="tag">CRUD</span>
+                    </div>
+                <form id="user-form" class="form-grid">
+                        <label>Email<input name="email" value="ops@example.com" required></label>
+                        <label>Display Name<input name="displayName" value="Operations User" required></label>
+                        <label>Roles CSV<input name="roles" value="PKI_ADMIN,SECURITY_OFFICER" required></label>
+                        <label>Tenant<input name="tenantId" value="OEM-A"></label>
+                        <label>Password<input name="password" type="password" value="Admin@12345" required></label>
+                        <label>MFA Required
+                            <select name="mfaRequired">
+                                <option value="true">true</option>
+                                <option value="false">false</option>
+                            </select>
+                        </label>
+                        <button class="primary" type="submit">Create User</button>
+                    </form>
+                    <pre id="user-output" class="code-block"></pre>
+                </article>
+
+                <article class="form-card">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">User Update</p>
+                            <h3>Edit User</h3>
+                        </div>
+                        <span class="tag">Lifecycle</span>
+                    </div>
+                    <form id="user-edit-form" class="form-grid">
+                        <label>User ID<input name="userId" placeholder="u_..." required></label>
+                        <label>Email<input name="email" placeholder="user@example.com" required></label>
+                        <label>Display Name<input name="displayName" placeholder="Display Name" required></label>
+                        <label>Status
+                            <select name="status">
+                                <option value="ACTIVE">ACTIVE</option>
+                                <option value="DISABLED">DISABLED</option>
+                            </select>
+                        </label>
+                        <label>Tenant<input name="tenantId" value="OEM-A"></label>
+                        <label>Password<input name="password" type="password" placeholder="Leave blank to keep current"></label>
+                        <label>MFA Required
+                            <select name="mfaRequired">
+                                <option value="true">true</option>
+                                <option value="false">false</option>
+                            </select>
+                        </label>
+                        <button class="primary" type="submit">Update User</button>
+                    </form>
+                    <pre id="user-edit-output" class="code-block"></pre>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="form-card">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">Roles</p>
+                            <h3>Assign Roles</h3>
+                        </div>
+                        <span class="tag">Access</span>
+                    </div>
+                    <form id="role-form" class="form-grid">
+                        <label>User ID<input name="userId" placeholder="u_..." required></label>
+                        <label>Roles CSV<input name="roles" value="PKI_ADMIN" required></label>
+                        <button class="primary" type="submit">Assign Roles</button>
+                    </form>
+                    <pre id="role-output" class="code-block"></pre>
+                </article>
+                <article class="form-card">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">Tenants</p>
+                            <h3>Create Tenant</h3>
+                        </div>
+                        <span class="tag">Tenant</span>
+                    </div>
+                    <form id="tenant-form" class="form-grid">
+                        <label>Tenant Name<input name="name" value="OEM-B" required></label>
+                        <button class="primary" type="submit">Create Tenant</button>
+                    </form>
+                    <pre id="tenant-output" class="code-block"></pre>
+                </article>
+
+                <article class="form-card">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">Disable</p>
+                            <h3>Disable User</h3>
+                        </div>
+                        <span class="tag">Lockdown</span>
+                    </div>
+                    <form id="disable-form" class="form-grid">
+                        <label>User ID<input name="userId" placeholder="u_..." required></label>
+                        <label>Reason<input name="reason" value="role change pending review" required></label>
+                        <button class="secondary" type="submit">Disable User</button>
+                    </form>
+                    <pre id="disable-output" class="code-block"></pre>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Tenants</p>
+                            <h3>Tenant Inventory</h3>
+                        </div>
+                        <button class="secondary" id="refresh-tenants">Refresh</button>
+                    </div>
+                    <div id="tenant-table"></div>
+                </article>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Users</p>
+                        <h2>User Inventory</h2>
+                    </div>
+                    <div class="filters">
+                        <input id="user-filter" placeholder="Filter by email, name, user id, tenant, status">
+                        <button class="secondary" id="refresh-users">Refresh</button>
+                    </div>
+                </div>
+                <article class="panel"><div id="user-table"></div></article>
+            </section>
+
+            <section class="section">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Audit</p>
+                            <h3>Audit Viewers</h3>
+                        </div>
+                        <span class="tag">Filters</span>
+                    </div>
+                    <form id="audit-filter-form" class="form-grid two">
+                        <label>User ID<input name="userId" placeholder="u_..."></label>
+                        <label>Action<input name="action" placeholder="CREATE_USER"></label>
+                        <label>Actor<input name="actor" placeholder="SYSTEM"></label>
+                        <label>Date<input name="date" type="date"></label>
+                        <button class="secondary" type="submit">Apply Audit Filter</button>
+                        <button class="secondary" id="refresh-audit" type="button">Refresh Audit</button>
+                    </form>
+                    <div class="key-value">
+                        <div><strong>Purpose</strong><span>Track administrative operations and hash-chained audit events from one screen.</span></div>
+                        <div><strong>Guard</strong><span>The page is only shown to administrative roles in the current browser session.</span></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="section">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Audit Log</p>
+                            <h3>Admin Activity</h3>
+                        </div>
+                        <button class="secondary" id="refresh-audit-log">Refresh Audit Log</button>
+                    </div>
+                    <div id="audit-table"></div>
+                </article>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Audit Chain</p>
+                        <h2>Hash-linked Events</h2>
+                    </div>
+                    <button class="secondary" id="refresh-audit-chain">Refresh Audit Chain</button>
+                </div>
+                <article class="panel"><div id="audit-chain-table"></div></article>
+            </section>
+        </div>
+    </div>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

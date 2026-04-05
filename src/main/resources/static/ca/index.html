@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA & Profiles | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="ca" data-protected="true">
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="page-main">
+        <header id="topbar" class="topbar"></header>
+        <section class="page-hero">
+            <p class="eyebrow">Stage 3</p>
+            <h1>Certificate authority and profile management</h1>
+            <p>Create sub-CAs, inspect workflow-aware CA state, track PKI activity history, trigger chain publication or key rotation, and manage certificate profiles from a dedicated Stage 3 screen.</p>
+        </section>
+
+        <section class="stats-grid" id="ca-summary"></section>
+
+        <section class="split-grid">
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Create</p>
+                        <h3>Sub-CA Request</h3>
+                    </div>
+                    <span class="tag">Workflow</span>
+                </div>
+                <form id="subca-form" class="form-grid">
+                    <label>Type
+                        <select name="type">
+                            <option value="ISSUING">ISSUING</option>
+                        </select>
+                    </label>
+                    <label>Parent Root CA
+                        <select name="parentCaId" required>
+                            <option value="ca_root_offline" selected>Offline Root CA (ca_root_offline)</option>
+                        </select>
+                    </label>
+                    <label>Name<input name="name" value="Client-Issuing-CA" required></label>
+                    <label>Region<input name="region" value="ap-south-1" required></label>
+                    <label>HSM Key Label<input name="hsmKeyLabel" value="ca_client_signing_v1" required></label>
+                    <label>Subject DN JSON
+                        <textarea name="subjectDN" rows="5">{"C":"IN","O":"OEM-A","CN":"OEM-A Client Issuing CA"}</textarea>
+                    </label>
+                    <button class="primary" type="submit">Create Sub-CA</button>
+                </form>
+                <pre id="subca-output" class="code-block"></pre>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Detail</p>
+                        <h3>Selected CA</h3>
+                    </div>
+                    <span class="tag">Inventory</span>
+                </div>
+                <div id="ca-detail"></div>
+                <div id="ca-subject-dn" class="pill-row"></div>
+                <article class="mini-card">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Workflow</p>
+                            <h3>Approval State</h3>
+                        </div>
+                    </div>
+                    <div id="ca-workflow"></div>
+                </article>
+                <form id="ca-action-form" class="form-grid two">
+                    <label>CA ID<input name="caId" placeholder="ca_..." required></label>
+                    <label>Action
+                        <select name="action">
+                            <option value="publish-chain">Publish Chain</option>
+                            <option value="rotate-key">Rotate Key</option>
+                        </select>
+                    </label>
+                    <button class="primary" type="submit">Run CA Action</button>
+                </form>
+                <pre id="ca-action-output" class="code-block"></pre>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">History</p>
+                        <h3>CA Activity</h3>
+                    </div>
+                    <span class="tag">Audit</span>
+                </div>
+                <div id="ca-history-table"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Coverage</p>
+                        <h3>PKI Signals</h3>
+                    </div>
+                    <span class="tag">Stage 3</span>
+                </div>
+                <div class="chart-list" id="ca-signals"></div>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Authorities</p>
+                    <h2>CA Inventory</h2>
+                </div>
+                <div class="filters">
+                    <input id="ca-filter" placeholder="Filter by id, name, region, status">
+                    <button class="secondary" id="refresh-cas">Refresh</button>
+                </div>
+            </div>
+            <article class="panel">
+                <div id="ca-table"></div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Profiles</p>
+                        <h3>Create / Update Profile</h3>
+                    </div>
+                    <span class="tag">RFC 5280</span>
+                </div>
+                <div class="toolbar">
+                    <label>Preset
+                        <select id="profile-preset">
+                            <option value="">Custom</option>
+                            <option value="OTA_CLIENT">OTA Client</option>
+                            <option value="OTA_SERVER">OTA Server</option>
+                            <option value="DEVICE_IDENTITY">Device Identity</option>
+                        </select>
+                    </label>
+                    <button id="apply-profile-preset" class="secondary" type="button">Apply Preset</button>
+                </div>
+                <form id="profile-form" class="form-grid">
+                    <input type="hidden" name="profileId">
+                    <label>Name<input name="name" value="OTA-Client-P256" required></label>
+                    <label>Usage
+                        <select name="usage">
+                            <option value="CLIENT">CLIENT</option>
+                            <option value="SERVER">SERVER</option>
+                        </select>
+                    </label>
+                    <label>Key Algorithm
+                        <select name="keyAlgorithm">
+                            <option value="ECDSA_P256">ECDSA_P256</option>
+                            <option value="RSA_3072">RSA_3072</option>
+                            <option value="RSA_4096">RSA_4096</option>
+                        </select>
+                    </label>
+                    <label>Validity Days<input name="validityDays" type="number" value="730" required></label>
+                    <label>EKU CSV<input name="eku" value="1.3.6.1.5.5.7.3.2" required></label>
+                    <label>Extensions JSON
+                        <textarea name="extensions" rows="6">{"eku":["1.3.6.1.5.5.7.3.2"],"basicConstraints":"CA:false","keyUsage":["digitalSignature","keyAgreement"],"crlDp":"https://pki.oem-a.example/crl/client.crl","ocsp":"https://pki.oem-a.example/ocsp"}</textarea>
+                    </label>
+                    <button class="primary" type="submit">Save Profile</button>
+                </form>
+                <pre id="profile-output" class="code-block"></pre>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Catalog</p>
+                        <h3>Certificate Profiles</h3>
+                    </div>
+                    <button class="secondary" id="refresh-profiles">Refresh</button>
+                </div>
+                <div id="profile-table"></div>
+            </article>
+        </section>
+    </div>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/ca/ca.js"></script>
+</body>
+</html>

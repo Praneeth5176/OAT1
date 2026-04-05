@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS ca_state;
+DROP TABLE IF EXISTS clm_state;
+DROP TABLE IF EXISTS kms_state;
+DROP TABLE IF EXISTS reports_state;

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment & CLM | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="clm" data-protected="true">
+<div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="page-main">
+        <header id="topbar" class="topbar"></header>
+        <section class="page-hero">
+            <p class="eyebrow">Stage 4</p>
+            <h1>Enrollment and certificate lifecycle operations</h1>
+            <p>Create issuance requests, approve them into certificates, review queue and inventory state, inspect certificate history, and run revoke, suspend, activate, renew, and rekey actions from the same lifecycle console.</p>
+        </section>
+
+        <section class="stats-grid" id="clm-summary"></section>
+
+        <section class="split-grid">
+            <article class="form-card">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow">Create</p>
+                        <h3>Enrollment Request</h3>
+                    </div>
+                    <span class="tag">Issue</span>
+                </div>
+                <form id="issue-form" class="form-grid">
+                    <label>Device ID<input name="deviceId" value="VIN-ABC-123" required></label>
+                    <label>Profile ID<input name="profileId" value="p_ota_client" required></label>
+                    <label>Requester<input name="requester" value="supplierA" required></label>
+                    <label>CSR PEM
+                        <textarea name="csrPem" rows="4">-----BEGIN CERTIFICATE REQUEST-----
+PLACEHOLDER
+-----END CERTIFICATE REQUEST-----</textarea>
+                    </label>
+                    <label>Proof JSON
+                        <textarea name="proof" rows="4">{"type":"challengeResponse","challenge":"abc","response":"ok"}</textarea>
+                    </label>
+                    <label class="toggle-row">
+                        <input type="checkbox" name="approvalRequired" checked>
+                        <span>Require manual approval before issuance. Leave this checked if you want the request to stay pending and approve it later from this page.</span>
+                    </label>
+                    <button class="primary" type="submit">Submit Request</button>
+                </form>
+                <pre id="issue-output" class="code-block"></pre>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Detail</p>
+                        <h3>Selected Request</h3>
+                    </div>
+                    <span class="tag">Approval</span>
+                </div>
+                <div id="request-detail"></div>
+                <form id="request-lookup-form" class="form-grid two">
+                    <label>Request ID<input name="requestId" placeholder="req_..." required></label>
+                    <button class="secondary" type="submit">Load Request</button>
+                </form>
+                <form id="approve-form" class="form-grid two">
+                    <label>Approve Request ID<input name="requestId" placeholder="req_..." required></label>
+                    <button class="primary" type="submit">Approve Request</button>
+                </form>
+                <pre id="request-output" class="code-block"></pre>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Certificate</p>
+                        <h3>Selected Certificate</h3>
+                    </div>
+                    <span class="tag">Traceability</span>
+                </div>
+                <div id="certificate-detail"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">History</p>
+                        <h3>Certificate Activity</h3>
+                    </div>
+                    <span class="tag">Audit</span>
+                </div>
+                <div id="certificate-history-table"></div>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Queue</p>
+                    <h2>Enrollment Requests</h2>
+                </div>
+                <div class="filters">
+                    <input id="request-filter" placeholder="Filter by request, device, requester, state">
+                    <button class="secondary" id="refresh-requests">Refresh</button>
+                </div>
+            </div>
+            <article class="panel">
+                <div id="request-table"></div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Inventory</p>
+                        <h3>Issued Certificates</h3>
+                    </div>
+                    <div class="filters">
+                        <input id="inventory-filter" placeholder="Filter by serial, request, device, status">
+                        <button class="secondary" id="refresh-inventory">Refresh</button>
+                    </div>
+                </div>
+                <div id="inventory-table"></div>
+            </article>
+
+            <article class="form-card">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Stage 4</p>
+                        <h3>Lifecycle Actions</h3>
+                    </div>
+                    <span class="tag">CLM</span>
+                </div>
+                <form id="lifecycle-form" class="form-grid">
+                    <label>Certificate Serial<input name="certificateSerial" placeholder="cert_..." required></label>
+                    <label>Operation
+                        <select name="operation">
+                            <option value="revoke">Revoke</option>
+                            <option value="suspend">Suspend</option>
+                            <option value="activate">Activate</option>
+                            <option value="renew">Renew</option>
+                            <option value="rekey">Rekey</option>
+                        </select>
+                    </label>
+                    <label id="reason-label">Reason<input name="reason" value="keyCompromise"></label>
+                    <label>Requested By<input name="requestedBy" value="pki.admin" required></label>
+                    <label id="comment-label">Comment<textarea name="comment" rows="3">Lifecycle change from CLM page</textarea></label>
+                    <button class="primary" type="submit">Submit Lifecycle Action</button>
+                </form>
+                <pre id="lifecycle-output" class="code-block"></pre>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Revocation Operations</p>
+                    <h2>OCSP / CRL Status</h2>
+                </div>
+                <button class="secondary" id="refresh-revocation">Refresh</button>
+            </div>
+            <article class="panel">
+                <div id="revocation-panel"></div>
+            </article>
+        </section>
+    </div>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/clm/clm.js"></script>
+</body>
+</html>

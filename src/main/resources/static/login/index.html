@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PKI Control Plane</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="login">
+<div class="landing auth-shell">
+    <section class="hero-card auth-hero">
+        <p class="eyebrow">Authentication</p>
+        <h1>Sign in to the PKI control plane</h1>
+        <p class="muted">Access certificate lifecycle, KMS, approvals, reports, and admin workflows from one tenant-aware portal session.</p>
+        <div class="pill-row">
+            <span class="role-pill">Tenant-aware</span>
+            <span class="role-pill">MFA-ready</span>
+            <span class="role-pill">Session-protected</span>
+        </div>
+        <div class="two-up">
+            <article class="mini-card">
+                <p class="eyebrow">Demo Access</p>
+                <h3>Seed admin account</h3>
+                <p class="muted compact">Use `admin@example.com` with the seeded password and tenant `OEM-A` if you need an existing privileged account.</p>
+            </article>
+            <article class="mini-card">
+                <p class="eyebrow">Registration</p>
+                <h3>Need an account?</h3>
+                <p class="muted compact">Create a new tenant-scoped user account from the registration page and return here to sign in.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="dashboard-grid auth-grid">
+        <article class="form-card">
+            <div class="card-header">
+                <div>
+                    <p class="eyebrow">Sign In</p>
+                    <h3>Username, password, and MFA</h3>
+                </div>
+                <span class="tag">Auth</span>
+            </div>
+            <form id="login-form" class="form-grid">
+                <label>Email
+                    <input name="username" type="email" placeholder="name@company.com" value="admin@example.com" required>
+                </label>
+                <label>Password
+                    <div class="input-inline">
+                        <input id="login-password" name="password" type="password" placeholder="Enter password" value="Admin@123" required>
+                        <button class="secondary inline-toggle" id="toggle-password" type="button">Show</button>
+                    </div>
+                </label>
+                <label>Tenant
+                    <input name="tenant" placeholder="Tenant ID or tenant name" value="OEM-A" required>
+                </label>
+                <div id="mfa-panel" class="form-grid auth-step" hidden>
+                    <div>
+                        <p class="eyebrow">Step 2</p>
+                        <h3>Verify MFA</h3>
+                        <p class="muted compact">Complete the MFA challenge before the portal session is activated.</p>
+                    </div>
+                    <label>MFA Method
+                        <select name="method">
+                            <option value="TOTP" selected>TOTP</option>
+                            <option value="FIDO2">FIDO2</option>
+                        </select>
+                    </label>
+                    <label>MFA Code
+                        <input name="code" value="123456" minlength="6" placeholder="Enter MFA code">
+                    </label>
+                    <input type="hidden" name="challengeId">
+                </div>
+                <div class="button-row">
+                    <button class="primary" id="login-submit" type="submit">Sign In</button>
+                    <a class="secondary" href="/register/">Need an account?</a>
+                </div>
+            </form>
+            <div id="login-message" class="empty" hidden></div>
+            <pre id="login-output" class="code-block"></pre>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Access Notes</p>
+                    <h3>What this page handles</h3>
+                </div>
+                <span class="tag">Portal</span>
+            </div>
+            <div class="key-value">
+                <div><strong>Session</strong><span>Browser session storage with expiry tracking and logout support</span></div>
+                <div><strong>MFA</strong><span>Two-step sign-in with challenge verification for MFA-enabled users</span></div>
+                <div><strong>Tenant Scope</strong><span>Sign-in accepts either tenant ID or tenant name</span></div>
+                <div><strong>Registration</strong><span>New users can create a basic account and return here to sign in</span></div>
+            </div>
+            <p class="muted compact">Use this page only for portal access. Module navigation appears after authentication.</p>
+        </article>
+    </section>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+<script src="/common.js"></script>
+<script src="/login/login.js"></script>
+</body>
+</html>
