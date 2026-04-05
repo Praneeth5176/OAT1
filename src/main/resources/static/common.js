@@ -3,12 +3,12 @@
 
     const NAV = [
         { href: "/dashboard/", label: "Dashboard", key: "dashboard" },
-        { href: "/admin/", label: "Admin", key: "admin", roles: ["PKI_ADMIN", "SECURITY_OFFICER"] },
-        { href: "/ca/", label: "CA & Profiles", key: "ca" },
-        { href: "/clm/", label: "Enrollment & CLM", key: "clm" },
-        { href: "/kms/", label: "KMS", key: "kms" },
-        { href: "/approvals/", label: "Approvals", key: "approvals" },
-        { href: "/reports/", label: "Reports", key: "reports" }
+        { href: "/kms/", label: "Keys", key: "kms" },
+        { href: "/clm/", label: "Certificates and CLM Ops", key: "clm" },
+        { href: "/ca/", label: "CA Mgmt", key: "ca" },
+        { href: "/approvals/", label: "Policies", key: "approvals" },
+        { href: "/reports/", label: "Reports", key: "reports" },
+        { href: "/admin/", label: "Admin", key: "admin", roles: ["PKI_ADMIN", "SECURITY_OFFICER"] }
     ];
 
     function api(path, options = {}) {

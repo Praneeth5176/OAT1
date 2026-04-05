@@ -2,10 +2,10 @@ Portal.requireSession(true);
 
 const ROUTES = [
     { title: "Admin", href: "/admin/", note: "Users, tenants, and audit controls", roles: ["PKI_ADMIN", "SECURITY_OFFICER"] },
-    { title: "CA & Profiles", href: "/ca/", note: "Authorities, chains, and certificate profiles" },
+    { title: "CA Mgmt", href: "/ca/", note: "Authorities, chains, and certificate profiles" },
     { title: "Enrollment & CLM", href: "/clm/", note: "Requests, issuance, renewal, revocation" },
     { title: "KMS", href: "/kms/", note: "Policies, keys, and crypto operations" },
-    { title: "Approvals", href: "/approvals/", note: "Pending dual-control workflows" },
+    { title: "Policies", href: "/approvals/", note: "Pending dual-control workflows" },
     { title: "Reports", href: "/reports/", note: "Generated exports and schedules" }
 ];
 
