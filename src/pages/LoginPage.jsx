@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
+import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import './LoginPage.css'
 
 export const LoginPage = () => {
@@ -87,6 +88,9 @@ export const LoginPage = () => {
 
   return (
     <div className="login-page">
+      <div className="login-page-toolbar">
+        <LanguageSwitcher />
+      </div>
       <div className="login-container">
         <div className="login-header">
           <h1>PKI & KMS Portal</h1>
@@ -225,4 +229,3 @@ export const LoginPage = () => {
     </div>
   )
 }
-

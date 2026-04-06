@@ -1,6 +1,7 @@
 import React from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
+import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import './Topbar.css'
 
 export const Topbar = ({ onMenuToggle, sidebarOpen }) => {
@@ -32,6 +33,7 @@ export const Topbar = ({ onMenuToggle, sidebarOpen }) => {
       </div>
 
       <div className="topbar-right">
+        <LanguageSwitcher />
         <div className="user-info">
           <span className="user-name">{user?.username}</span>
           <span className="user-role">{user?.roles?.[0] || 'User'}</span>
@@ -53,4 +55,3 @@ export const Topbar = ({ onMenuToggle, sidebarOpen }) => {
     </header>
   )
 }
-

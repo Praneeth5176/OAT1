@@ -125,8 +125,13 @@
         const visibleNav = NAV.filter(item => !item.roles || item.roles.some(role => roles.includes(role)));
         sidebar.innerHTML = `
             <div class="brand-block">
-                <p class="eyebrow">OTA Security Development</p>
-                <h2>PKI Control Plane</h2>
+                <div class="brand-lockup">
+                    <img class="brand-logo" src="/logo.png" alt="Company logo">
+                    <div>
+                        <p class="eyebrow">Platform</p>
+                        <h2>PKI Control Plane</h2>
+                    </div>
+                </div>
                 <p>Requirement-driven admin portal scaffold with module-specific screens.</p>
             </div>
             <nav class="nav-links">
@@ -135,6 +140,15 @@
             <div class="sidebar-footer">
                 <p>Current build uses Spring Boot static pages with same-origin API calls.</p>
                 <p>Infrastructure-heavy features still remain simulated in the backend.</p>
+            </div>
+        `;
+    }
+
+    function renderLanguageSwitcher() {
+        return `
+            <div class="language-switcher" aria-label="Language switcher">
+                <a href="#Weglot-en" class="language-option" data-language-option="en" aria-pressed="false">English</a>
+                <a href="#Weglot-ja" class="language-option" data-language-option="ja" aria-pressed="false">Japanese</a>
             </div>
         `;
     }
@@ -152,6 +166,7 @@
                 <div class="session-line">${session ? `Expires in ${expiryText}` : "Protected routes redirect to login when no valid session exists."}</div>
             </div>
             <div class="topbar-actions">
+                ${renderLanguageSwitcher()}
                 ${session ? `
                     <label class="tenant-switch">
                         <span>Tenant</span>
@@ -164,6 +179,7 @@
                 ` : `<a class="primary" href="/login/">Go To Login</a>`}
             </div>
         `;
+        window.PortalLanguage?.sync();
         const button = document.getElementById("clear-session");
         if (button) {
             button.addEventListener("click", () => {

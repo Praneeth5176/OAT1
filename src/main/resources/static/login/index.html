@@ -9,8 +9,20 @@
 </head>
 <body data-page="login">
 <div class="landing auth-shell">
+    <div class="page-utility-bar">
+        <div class="language-switcher" aria-label="Language switcher">
+            <a href="#Weglot-en" class="language-option" data-language-option="en" aria-pressed="false">English</a>
+            <a href="#Weglot-ja" class="language-option" data-language-option="ja" aria-pressed="false">Japanese</a>
+        </div>
+    </div>
     <section class="hero-card auth-hero">
-        <p class="eyebrow">Authentication</p>
+        <div class="brand-lockup auth-brand">
+            <img class="brand-logo" src="/logo.png" alt="Company logo">
+            <div>
+                <p class="eyebrow">Authentication</p>
+                <h2>PKI Control Plane</h2>
+            </div>
+        </div>
         <h1>Sign in to the PKI control plane</h1>
         <p class="muted">Access certificate lifecycle, KMS, approvals, reports, and admin workflows from one tenant-aware portal session.</p>
         <div class="pill-row">
@@ -99,6 +111,8 @@
     </section>
 </div>
 <div id="toast-stack" class="toast-stack"></div>
+<script src="/weglot-config.js"></script>
+<script src="/weglot-init.js"></script>
 <script src="/common.js?v=20260405-nav"></script>
 <script src="/login/login.js?v=20260405-nav"></script>
 </body>

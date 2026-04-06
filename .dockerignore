@@ -1,0 +1,7 @@
+.git
+.idea
+node_modules
+target
+data
+mine
+*.iml

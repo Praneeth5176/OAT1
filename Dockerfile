@@ -1,14 +1,20 @@
-# Use Java 26 base image
-FROM eclipse-temurin:21-jdk
+FROM eclipse-temurin:21-jdk AS build
 
-# Copy your compiled jar into the image
-COPY target/demo-0.0.1-SNAPSHOT.jar /app/app.jar
+WORKDIR /workspace
 
-# Set working directory
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
+COPY src src
+
+RUN chmod +x mvnw
+RUN ./mvnw -DskipTests package
+
+FROM eclipse-temurin:21-jre
+
 WORKDIR /app
 
-# Expose the port your service runs on
-EXPOSE 8080
+COPY --from=build /workspace/target/demo-0.0.1-SNAPSHOT.jar /app/app.jar
 
-# Run the jar
-ENTRYPOINT ["java", "-jar", "app.jar"]
+EXPOSE 8081
+
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

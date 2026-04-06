@@ -11,6 +11,13 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.login-page-toolbar {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+}
+
 .login-container {
   background: white;
   border-radius: 12px;
@@ -182,6 +189,19 @@
 
 /* Responsive */
 @media (max-width: 480px) {
+  .login-page {
+    padding: 88px 16px 24px;
+    align-items: flex-start;
+  }
+
+  .login-page-toolbar {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
   .login-container {
     padding: 32px 24px;
   }
@@ -194,4 +214,3 @@
     font-size: 13px;
   }
 }
-

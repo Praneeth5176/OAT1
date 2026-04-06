@@ -9,8 +9,20 @@
 </head>
 <body data-page="register">
 <div class="landing auth-shell">
+    <div class="page-utility-bar">
+        <div class="language-switcher" aria-label="Language switcher">
+            <a href="#Weglot-en" class="language-option" data-language-option="en" aria-pressed="false">English</a>
+            <a href="#Weglot-ja" class="language-option" data-language-option="ja" aria-pressed="false">Japanese</a>
+        </div>
+    </div>
     <section class="hero-card auth-hero">
-        <p class="eyebrow">Registration</p>
+        <div class="brand-lockup auth-brand">
+            <img class="brand-logo" src="/logo.png" alt="Company logo">
+            <div>
+                <p class="eyebrow">Registration</p>
+                <h2>PKI Control Plane</h2>
+            </div>
+        </div>
         <h1>Create your portal account</h1>
         <p class="muted">Register a tenant-scoped portal account for demo access to the PKI and KMS website. New registrations start as basic users and can sign in immediately.</p>
         <div class="pill-row">
@@ -89,6 +101,8 @@
     </section>
 </div>
 <div id="toast-stack" class="toast-stack"></div>
+<script src="/weglot-config.js"></script>
+<script src="/weglot-init.js"></script>
 <script src="/common.js?v=20260405-nav"></script>
 <script src="/register/register.js?v=20260405-nav"></script>
 </body>
